@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NETGUARD | Port Scanner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>NETGUARD</h2>
+            <p>Network Security</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard">▣ Dashboard</a>
+            <a href="#scanner">◎ Port Scanner</a>
+            <a href="#history">◷ Scan History</a>
+            <a href="#analysis">▤ Port Analysis</a>
+            <a href="#reports">▧ Reports</a>
+            <a href="#settings">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p><span class="status-dot"></span>System Active</p>
+            <small>Network Security Monitoring</small>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                ⇥ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Network Port Scanning & Monitoring</p>
+            </div>
+
+            <div class="system-status">
+                NETGUARD SYSTEM
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME PANEL -->
+        <section class="welcome-panel">
+
+            <div>
+                <h2>Welcome to NETGUARD</h2>
+                <p>Monitor and analyze your network ports.</p>
+            </div>
+
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                SYSTEM ACTIVE
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Scanned Ports</h3>
+                <p id="totalPorts">0</p>
+                <small>Network Scan Overview</small>
+            </div>
+
+            <div class="stat-card">
+                <h3>Open Ports</h3>
+                <p id="openPorts">0</p>
+                <small>Detected Open Ports</small>
+            </div>
+
+            <div class="stat-card">
+                <h3>Closed Ports</h3>
+                <p id="closedPorts">0</p>
+                <small>Closed Port Count</small>
+            </div>
+
+            <div class="stat-card">
+                <h3>Filtered Ports</h3>
+                <p id="filteredPorts">0</p>
+                <small>Filtered Port Count</small>
+            </div>
+
+            <div class="stat-card">
+                <h3>Scan Status</h3>
+                <p id="scanStatus">Ready</p>
+                <small>Scanner Availability</small>
+            </div>
+
+        </section>
+
+
+        <!-- PORT SCANNER -->
+        <section class="content-card" id="scanner">
+
+            <div class="section-heading">
+                <h2>Network Port Scanner</h2>
+                <p>Enter an authorized target IP address.</p>
+            </div>
+
+            <form id="scanForm">
+
+                <div class="scan-input-group">
+
+                    <input
+                        type="text"
+                        id="targetIP"
+                        placeholder="Enter localhost IP address"
+                        value="127.0.0.1"
+                        required
+                    >
+
+                    <button type="submit" id="scanButton">
+                        START SCAN →
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="scanMessage">
+                Ready to start scanning.
+            </p>
+
+        </section>
+
+
+        <!-- PORT STATUS DISTRIBUTION - BAR CHART -->
+        <section class="content-card" id="analysis">
+
+            <div class="section-heading">
+                <h2>Port Status Distribution</h2>
+                <p>Open, closed and filtered port distribution.</p>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="portBarChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY LINE CHART -->
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2>Scan History Analysis</h2>
+                <p>Port scanning statistics from previous scans.</p>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="historyChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- SCAN RESULTS -->
+        <section class="content-card" id="results">
+
+            <div class="section-heading">
+                <h2>Scan Results</h2>
+                <p>Detailed information about detected ports.</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Port</th>
+                            <th>Service</th>
+                            <th>Protocol</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="5">
+                                No scan results available.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN HISTORY -->
+        <section class="content-card" id="history">
+
+            <div class="section-heading">
+                <h2>Scan History</h2>
+                <p>Previous network scanning activities.</p>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Scan Time</th>
+                            <th>Target IP</th>
+                            <th>Total Ports</th>
+                            <th>Open</th>
+                            <th>Closed</th>
+                            <th>Filtered</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="6">
+                                Loading scan history...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section class="content-card" id="reports">
+
+            <div class="section-heading">
+                <h2>Reports</h2>
+                <p>Download your latest scan report.</p>
+            </div>
+
+            <a href="/download-report" class="download-btn">
+                ↓ Download CSV Report
+            </a>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="content-card" id="settings">
+
+            <div class="section-heading">
+                <h2>Settings</h2>
+                <p>NETGUARD scanner configuration.</p>
+            </div>
+
+            <p>Scanner: Nmap</p>
+            <p>Platform: Windows</p>
+            <p>Framework: Flask</p>
+            <p>Mode: Localhost Scanning</p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>NETGUARD - Automated Network Port Scanner</p>
+
+            <small>
+                For authorized network security testing.
+            </small>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+Port,Service,Protocol,Status,Reason,Scan Time,Target IP
+135,msrpc,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+137,netbios-ns,TCP,filtered,admin-prohibited,2026-12-18 12:30:18,127.0.0.1
+445,microsoft-ds,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+902,iss-realsecure,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+912,apex-mesh,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+5000,upnp,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+5040,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+8000,http-alt,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+8065,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+8089,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+8191,limnerpressure,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+8194,sophos,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+8834,nessus-xmlrpc,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+45757,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49664,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49665,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49666,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49667,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49668,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49670,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49712,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49713,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+49737,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
+60015,unknown,TCP,open,syn-ack,2026-12-18 12:30:18,127.0.0.1
